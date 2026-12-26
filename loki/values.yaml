@@ -31,12 +31,12 @@ loki:
   pattern_ingester:
     enabled: true
 
-# MinIO on TrueNAS iSCSI — large, cheap object storage
+# MinIO on Longhorn (2 drives x 25Gi = 50Gi total)
 minio:
   enabled: true
   persistence:
-    storageClass: truenas-iscsi
-    size: 50Gi
+    storageClass: longhorn
+    size: 25Gi
 
 # write + backend on Longhorn — low-latency, HA block storage for WAL & index
 write:

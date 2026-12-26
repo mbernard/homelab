@@ -17,11 +17,6 @@ prometheus:
           resources:
             requests:
               storage: 40Gi
-    additionalAlertManagerConfigs:
-    - apiVersion: v1
-      kind: Secret
-      name: alertmanager-notifiarr
-      key: alertmanager.yaml
     alerting:
       alertmanagers:
       - namespace: kube-prometheus-stack
@@ -61,6 +56,10 @@ alertmanager:
 
 grafana:
   enabled: true
+  initChownData:
+    enabled: false
+  deploymentStrategy:
+    type: Recreate
   admin:
     existingSecret: azurekv-secrets
     passwordKey: grafana

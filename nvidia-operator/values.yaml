@@ -1,8 +1,5 @@
 toolkit:
   enabled: true
-  repository: nvcr.io/nvidia/k8s
-  image: container-toolkit
-  version: v1.16.2-ubuntu20.04
   imagePullPolicy: IfNotPresent
   imagePullSecrets: []
   env:
@@ -16,3 +13,6 @@ toolkit:
     value: 'true'
   resources: {}
   installDir: "/usr/local/nvidia"
+
+dcgmExporter:
+  enabled: false

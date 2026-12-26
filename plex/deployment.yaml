@@ -80,7 +80,8 @@ spec:
           initialDelaySeconds: 90
           periodSeconds: 10
       hostNetwork: true
-      nodeName: spartan
+      nodeSelector:
+        kubernetes.io/hostname: spartan
       runtimeClassName: nvidia
       volumes:
       - name: data
