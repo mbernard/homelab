@@ -82,6 +82,7 @@ grafana:
   service:
     type: ClusterIP
   sidecar:
+    skipTlsVerify: true
     datasources:
       enabled: true
       label: grafana_datasource

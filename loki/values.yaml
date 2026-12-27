@@ -31,9 +31,18 @@ loki:
   pattern_ingester:
     enabled: true
 
+sidecar:
+  disableX509StrictVerification: true
+
 # MinIO on Longhorn (2 drives x 25Gi = 50Gi total)
 minio:
   enabled: true
+  image:
+    repository: coollabsio/minio
+    tag: RELEASE.2025-10-15T17-29-55Z
+  mcImage:
+    repository: pgsty/mc
+    tag: latest
   persistence:
     storageClass: longhorn
     size: 25Gi
