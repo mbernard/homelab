@@ -8,6 +8,11 @@ patches:
 - path: argocd-secret.yaml
 - path: argocd-rbac-cm.yaml
 - path: clusterrole.yaml
+  target:
+    group: rbac.authorization.k8s.io
+    version: v1
+    kind: ClusterRole
+    name: argocd-server
 - path: argocd-cmd-params-cm.yaml
 - path: argocd-redis-ha-haproxy.yaml
 - path: argocd-dex-server.yaml
