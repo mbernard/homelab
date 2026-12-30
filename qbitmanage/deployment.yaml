@@ -66,8 +66,8 @@ spec:
       - name: qbitmanage-vol
         persistentVolumeClaim:
           claimName: qbitmanage-pvc
-      - configMap:
-          name: qbitmanage-config
+      - secret:
+          secretName: qbitmanage-config
         name: qbitmanage-config
       - emptyDir: {}
         name: writable-volume

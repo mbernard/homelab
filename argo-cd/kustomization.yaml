@@ -1,10 +1,4 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
-configMapGenerator:
-- files:
-  - cmp-plugin/avp-helm.yaml
-  - cmp-plugin/avp-kustomize.yaml
-  - cmp-plugin/avp.yaml
-  name: cmp-plugin
 kind: Kustomization
 
 namespace: argocd
@@ -14,23 +8,13 @@ patches:
 - path: argocd-rbac-cm.yaml
 - path: clusterrole.yaml
 - path: argocd-cmd-params-cm.yaml
-- path: argocd-repo-server.yaml
 - path: argocd-redis-ha-haproxy.yaml
 - path: argocd-dex-server.yaml
+- path: resources.yaml
 
 # https://github.com/argoproj/argo-cd/tree/master/manifests/ha
 resources:
 - https://raw.githubusercontent.com/argoproj/argo-cd/refs/tags/v3.4.4/manifests/ha/install.yaml
 - repo.yaml
-- repo-server-rbac.yaml
-
-commonAnnotations:
-  keel.sh/policy: force
-  keel.sh/trigger: poll
-  keel.sh/pollSchedule: "@every 1h"
-  keel.sh/approvals: "1"
-
-# secretGenerator:
-# - literals:
-#   - AVP_TYPE=kubernetessecret
-#   name: vault-configuration
+- controller-rbac.yaml
+- pdb.yaml

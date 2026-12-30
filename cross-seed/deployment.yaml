@@ -24,6 +24,27 @@ spec:
       - command:
         - 'cross-seed'
         - 'daemon'
+        env:
+        - name: PROWLARR_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: azurekv-secrets
+              key: prowlarr-api-key
+        - name: QBITTORRENT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: azurekv-secrets
+              key: qbittorrent-password
+        - name: SONARR_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: azurekv-secrets
+              key: sonarr-api-key
+        - name: RADARR_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: azurekv-secrets
+              key: radarr-api-key
         envFrom:
         - configMapRef:
             name: env-vars

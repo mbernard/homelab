@@ -21,7 +21,7 @@ qbt:
   # qBittorrent parameters
   host: "qbittorrent.qbittorrent"
   user: "admin"
-  pass: <path:azurekv-secrets#qbittorrent-password>
+  pass: {{ .qbittorrent_password | trim | toJson }}
 
 settings:
   force_auto_tmm: True # Will force qBittorrent to enable Automatic Torrent Management for each torrent.
@@ -358,7 +358,7 @@ notifiarr:
   # Notifiarr integration with webhooks
   # Leave Empty/Blank to disable
   # Mandatory to fill out API Key
-  apikey: <path:azurekv-secrets#notifiarr-api-key>
+  apikey: {{ .notifiarr_api_key | trim | toJson }}
   # <OPTIONAL> Set to a unique value (could be your username on notifiarr for example)
   instance:
 

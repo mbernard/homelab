@@ -4,11 +4,14 @@ configMapGenerator:
   name: env-vars
 - files:
   - qbitmanage-config.yaml
-  name: qbitmanage-config
+  name: qbitmanage-config-template
+  options:
+    disableNameSuffixHash: true
 
 namespace: qbitmanage
 
 resources:
 - deployment.yaml
+- external-secret.yaml
 - storage.yaml
 - nfs-pv-pvc.yaml
