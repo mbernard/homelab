@@ -5,6 +5,7 @@ data:
     g, mig@miguelbernard.com, role:admin
     g, 109255208402743298270, role:admin
   policy.default: role:readonly
+  scopes: '[groups, email]'
 kind: ConfigMap
 metadata:
   labels:

@@ -16,6 +16,7 @@ patches:
 - path: argocd-cmd-params-cm.yaml
 - path: argocd-repo-server.yaml
 - path: argocd-redis-ha-haproxy.yaml
+- path: argocd-dex-server.yaml
 
 # https://github.com/argoproj/argo-cd/tree/master/manifests/ha
 resources:
