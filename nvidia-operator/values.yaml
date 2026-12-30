@@ -4,7 +4,7 @@ toolkit:
   imagePullSecrets: []
   env:
   - name: CONTAINERD_CONFIG
-    value: /var/snap/microk8s/current/args/containerd-template.toml
+    value: /var/snap/microk8s/current/args/containerd.toml
   - name: CONTAINERD_SOCKET
     value: /var/snap/microk8s/common/run/containerd.sock
   - name: CONTAINERD_RUNTIME_CLASS
