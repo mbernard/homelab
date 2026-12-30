@@ -1,0 +1,12 @@
+configMapGenerator:
+- envs:
+  - env_vars.properties
+  name: env-vars
+
+namespace: bindery
+
+resources:
+- deployment.yaml
+- service.yaml
+- storage.yaml
+- nfs-pv-pvc.yaml

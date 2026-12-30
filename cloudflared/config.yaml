@@ -43,6 +43,8 @@ ingress:
   service: http://bookshelf-audio.bookshelf-audio
 - hostname: bookshelf.miguelbernard.com
   service: http://bookshelf.bookshelf
+- hostname: bindery.miguelbernard.com
+  service: http://bindery.bindery
 - hostname: audiobook.miguelbernard.com
   service: http://audiobookshelf.audiobookshelf
 - hostname: prowlarr.miguelbernard.com
